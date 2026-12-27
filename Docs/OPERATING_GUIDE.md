@@ -97,7 +97,9 @@ When you press **Start**, before any download begins, the program reads the fold
 **once** and **expands it into the individual files**: from that moment each file is an
 independent download and goes through the usual engine (proxy rotation, parallel chunks, resume of
 interrupted downloads, history, per-file cancellation). The operation runs in the background, with
-progress shown in the status bar; when it ends, a window summarises what was found. Reading the
+progress shown in the status bar. When it ends, a window lists the files with their sizes and you
+tick the ones to download (nothing is ticked at first; ticking a folder ticks its contents). If
+the links lead to a single file, the choice is skipped. Reading the
 listing is the **only** operation that does not go through the proxies: it happens before the pool
 is ready, and it is not subject to the per-IP limits that affect the actual downloads.
 
@@ -112,8 +114,9 @@ where they are, and folders left empty are cleaned up.
 
 Special cases handled: an empty or no longer accessible folder (explicit message, no download
 started); a file whose name cannot be decrypted with the link's key (skipped and reported, so that
-corrupt data is not downloaded); very large folders, where beyond the file limit the program
-**asks for confirmation** stating how many files would be left out, never truncating silently.
+corrupt data is not downloaded); very large folders, where every file is listed
+but **no more files than the limit** can be ticked at once: past it, the download button is
+disabled and the window says why.
 
 ---
 
@@ -278,7 +281,7 @@ The values below are factory defaults; the configurable ones are noted according
 | Validation workers | 200 (stage 1) / 120 (stage 2) | concurrency of the two validation stages |
 | **Pre-filter for metadata sources** (ProxyScrape JSON) | uptime ≥ 50%, latency ≤ 3000 ms | applied by the scraper before validation; discards candidates the source flags as unreliable |
 | Rate-limit proxy cooldown | 90 s | excluded from rotation and from the "alive" count on 403/509 from the CDN; returns available when it expires |
-| Maximum files per Mega folder | 500 | beyond the limit the program asks for confirmation and states how many files would be left out |
+| Maximum files per Mega folder | 500 | applies to the files ticked in the selection window, not to the listing |
 | Folder listing read timeout | 60 s | for the single node-listing call |
 | Proxy cache validity | 6 hours | older entries discarded at startup |
 | Proxy score | 0 / +5 / −10 / dead below −20 | initial / success / failure / threshold |

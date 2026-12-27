@@ -35,6 +35,7 @@ from src.downloader.orchestrator import DownloadOrchestrator
 from src.core.mega_links import is_folder_link, parse_folder_job_url
 from src.downloader.worker import job_output_dir
 from src.gui.folder_expand_worker import FolderExpandWorker
+from src.gui.folder_pick_dialog import FolderPickDialog, needs_picker
 from src.gui.about_dialog import AboutDialog
 from src.gui.controls import ControlsBar
 from src.gui.experimental_dialog import ExperimentalFeaturesDialog
@@ -748,7 +749,9 @@ class MainWindow(QMainWindow):
         # a fine espansione mentirebbe sullo stato della sessione.
         self._set_status_tn("main_window.expand_status", n_folders)
         qc = Qt.ConnectionType.QueuedConnection
-        self._folder_expander = FolderExpandWorker(links)
+        # No cap while listing: the picker shows every file and applies the
+        # limit to the files actually chosen.
+        self._folder_expander = FolderExpandWorker(links, max_files=0)
         self._folder_expander.finished_ok.connect(self._on_expansion_done, qc)
         self._folder_expander.failed.connect(self._on_expansion_failed, qc)
         self._folder_expander.progress.connect(self._on_expansion_progress, qc)
@@ -839,7 +842,13 @@ class MainWindow(QMainWindow):
             if proceed != QMessageBox.StandardButton.Yes:
                 self._set_status_t("main_window.start_cancelled")
                 return
-        if report:
+        if needs_picker(unique):
+            dlg = FolderPickDialog(unique, report, self)
+            if dlg.exec() != FolderPickDialog.DialogCode.Accepted:
+                self._set_status_t("main_window.start_cancelled")
+                return
+            unique = dlg.selected_links()
+        elif report:
             QMessageBox.information(
                 self, t("main_window.expand_report_title"), "\n".join(report),
             )

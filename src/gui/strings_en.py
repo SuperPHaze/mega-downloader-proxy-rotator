@@ -480,6 +480,19 @@ STRINGS: dict[str, str | dict[str, str]] = {
     "link_panel.session_dup_anyway": "Add anyway",
 
     # ---- espansione cartelle: righe di report (FolderExpandWorker) ----------
+    "folder_pick.title": "Choose files",
+    "folder_pick.instructions": "Tick the files you want to download.",
+    "folder_pick.col_name": "Name",
+    "folder_pick.col_size": "Size",
+    "folder_pick.select_all": "Select all",
+    "folder_pick.select_none": "Select none",
+    "folder_pick.cancel": "Cancel",
+    "folder_pick.download": "Download selected",
+    "folder_pick.too_many": "{n} files selected: the limit is {max}",
+    "folder_pick.summary": {
+        "one": "{n} file selected · {size}",
+        "other": "{n} files selected · {size}",
+    },
     "folder_expand.cancelled": "Expansion cancelled.",
     "folder_expand.nothing": "No files to download.",
     "folder_expand.error_line": "\u2717 {url}\n    {error}",

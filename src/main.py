@@ -4,6 +4,7 @@ from __future__ import annotations
 import logging
 import sys
 
+from PyQt6.QtGui import QFont, QFontDatabase
 from PyQt6.QtWidgets import QApplication
 
 from src.core import diagnostics
@@ -34,6 +35,28 @@ def _set_windows_app_user_model_id() -> None:
         pass
 
 
+def _setup_linux_desktop(app: QApplication) -> None:
+    # Must match the name of the .desktop file written by install.sh: it is how
+    # GNOME/KDE tie the window to its launcher icon (on Wayland, the only way).
+    if not sys.platform.startswith("linux"):
+        return
+    app.setApplicationName("mdpr")
+    app.setApplicationDisplayName("Mega Proxy Downloader")
+    app.setDesktopFileName("mdpr")
+    # The widgets ask for the Windows fonts by name. Where those are missing,
+    # name an installed replacement so that Consolas stays monospaced.
+    installed = set(QFontDatabase.families())
+    for wanted, candidates in {
+        "Segoe UI": ("Inter", "Ubuntu", "Noto Sans", "Cantarell", "DejaVu Sans"),
+        "Consolas": (
+            "Ubuntu Mono", "Noto Sans Mono", "DejaVu Sans Mono", "Liberation Mono",
+        ),
+    }.items():
+        found = [name for name in candidates if name in installed]
+        if wanted not in installed and found:
+            QFont.insertSubstitutions(wanted, found)
+
+
 def main() -> int:
     log_file = setup_logging()
     log = logging.getLogger("main")
@@ -59,6 +82,7 @@ def main() -> int:
     _set_windows_app_user_model_id()
 
     app = QApplication(sys.argv)
+    _setup_linux_desktop(app)
     # Con l'icona nell'area di notifica la finestra puo' essere NASCOSTA senza
     # che l'applicazione debba morire: senza questa riga, nascondere l'unica
     # finestra fa terminare il processo (e' il default di Qt). Effetto

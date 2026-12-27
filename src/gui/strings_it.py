@@ -519,6 +519,19 @@ STRINGS: dict[str, str | dict[str, str]] = {
     # esito: ognuna e' autonoma (separatore incluso), quindi traducibile da
     # sola. L'alternativa - una chiave per ogni combinazione - sarebbero otto
     # varianti della stessa frase.
+    "folder_pick.title": "Scegli i file",
+    "folder_pick.instructions": "Spunta i file che vuoi scaricare.",
+    "folder_pick.col_name": "Nome",
+    "folder_pick.col_size": "Dimensione",
+    "folder_pick.select_all": "Seleziona tutti",
+    "folder_pick.select_none": "Deseleziona tutti",
+    "folder_pick.cancel": "Annulla",
+    "folder_pick.download": "Scarica selezionati",
+    "folder_pick.too_many": "{n} file selezionati: il limite è {max}",
+    "folder_pick.summary": {
+        "one": "{n} file selezionato · {size}",
+        "other": "{n} file selezionati · {size}",
+    },
     "folder_expand.cancelled": "Espansione annullata.",
     "folder_expand.nothing": "Nessun file da scaricare.",
     "folder_expand.error_line": "\u2717 {url}\n    {error}",

@@ -10,6 +10,8 @@ import re
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
+from pathlib import Path
+
 import pytest
 
 pytest.importorskip("PyQt6.QtWidgets")
@@ -302,7 +304,7 @@ def test_controls_bar_keeps_state_across_retranslation(qapp, isolated_prefs, mon
     bar = ControlsBar()
     bar._paused = True
     bar.set_dark(True)
-    bar.set_download_dir(r"C:\Downloads\Mega")
+    bar.set_download_dir(str(Path("Downloads") / "Mega"))
 
     TR.set_preference("en")
     bar.retranslate()

@@ -22,7 +22,7 @@ https://github.com/user-attachments/assets/275c6fbe-3792-4178-8a75-dc8f4610df3e
 
 
 
-![version](https://img.shields.io/badge/version-2.3.0-blue)
+![version](https://img.shields.io/badge/version-2.4.0-blue)
 ![python](https://img.shields.io/badge/python-3.11%E2%80%933.14-blue)
 ![platform](https://img.shields.io/badge/platform-Windows%2010%2F11-lightgrey)
 ![gui](https://img.shields.io/badge/GUI-PyQt6-green)
@@ -53,7 +53,7 @@ App **desktop per Windows** (Python + PyQt6) che scarica file **e intere cartell
 - **Limite di tempo per file** configurabile; oltre la soglia il file viene abbandonato.
 - **Storico download** con avviso sui link già scaricati (dedup per handle Mega).
 - **Aggiunta di link a sessione in corso**: i nuovi link entrano in coda senza fermare i download né rifare la raccolta dei proxy; si sceglie se metterli in fondo o subito dopo il file in corso, e i link già presenti nella sessione vengono segnalati prima di aggiungerli.
-- **Link a cartella Mega** (`/folder/`): la cartella viene espansa nei singoli file, salvati ad albero sotto un'unica cartella col nome originale (vedi la guida).
+- **Link a cartella Mega** (`/folder/`): la cartella viene espansa nei singoli file, salvati ad albero sotto un'unica cartella col nome originale (vedi la guida). Prima dell'avvio si spuntano i file da scaricare.
 - **Watchdog per chunk**: scarta i proxy troppo lenti o che non finiscono in tempo.
 - **Pannello "Funzioni sperimentali"** con connessioni per file, budget per pezzo e selezione per velocità con soglia configurabile (test di velocità reale + selezione proxy per throughput).
 - **Diagnostica crash passiva** sempre attiva (heartbeat di memoria, traceback multi-thread), log strutturato universale (`logs/events.jsonl`) e un generatore di report HTML (`tools/report.py`).
@@ -82,6 +82,16 @@ Un solo comando prepara tutto: dipendenze runtime (`requirements.txt`), dipenden
 > Il `venv` non è portabile tra macchine: se sposti il progetto, non copiare `venv/` e riesegui `install.bat`.
 
 > **Lingua degli script** — `install.ps1` e `package.ps1` mostrano i messaggi in **inglese per impostazione predefinita**. Per l'italiano, eseguili con `-Lang IT`, es. `powershell -ExecutionPolicy Bypass -File install.ps1 -Lang IT`.
+
+## 🐧 Installazione su Linux
+
+```bash
+./install.sh
+```
+
+Richiede Python 3.11+ con il modulo `venv`; non serve root. Installa in `~/.local/share/mdpr`, aggiunge **Mega Proxy Downloader** al menu delle applicazioni e crea i comandi `mdpr` (finestra) e `mdpr-cli "https://mega.nz/..."` (terminale). Rilancialo per aggiornare; `./install.sh --uninstall` lo rimuove.
+
+I file vengono salvati in `Mega` dentro la cartella dei download. Si cambia dall'app o con `MDPR_DOWNLOAD_DIR`. I log sono in `~/.local/share/mdpr/logs`. Il registratore demo in `tools/demo` funziona solo su Windows.
 
 ## 🔧 Uso in breve
 

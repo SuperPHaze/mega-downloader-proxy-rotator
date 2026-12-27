@@ -180,6 +180,10 @@ src/
     ├── folder_expand_worker.py # FolderExpandWorker(QThread): espande i link cartella prima dell'avvio; le righe di report passano da t()/tn() (clausole opzionali autonome: separatore incluso nella chiave)
     │                      #   (rete fuori dal thread GUI); i link non-cartella passano invariati e
     │                      #   nell'ordine originale
+    ├── folder_pick_dialog.py # FolderPickDialog (modale, su richiesta): albero con caselle per scegliere i file
+    │                      #   di una cartella, aperto da `_on_expansion_done` se `needs_picker()` (più di un
+    │                      #   file da cartelle). Il cap MEGA_FOLDER_MAX_FILES si applica alla SELEZIONE:
+    │                      #   MainWindow crea FolderExpandWorker con max_files=0
     ├── tray.py            # icona nell'area di notifica (QSystemTrayIcon): menu «Mostra la finestra»/«Esci»,
     │                      #   doppio clic, avvisi a comparsa, suggerimento con lo stato. Due funzioni PURE
     │                      #   (testabili senza area di notifica, che la piattaforma Qt offscreen non ha):
@@ -238,6 +242,7 @@ scripts/
 ├── download_once.py       # CLI one-shot: scarica un link una volta
 └── download_n.py          # CLI multi-ciclo: scarica un link N volte
 
+install.sh / run.sh        # Linux: installer per utente (~/.local/share/mdpr, voce di menu) e launcher (--cli)
 install.ps1                # installer: crea venv, pip install, smoke test, launcher
 package.ps1                # packaging: crea dist/MegaProxyRotator-X.Y.Z.zip
 ```
@@ -254,7 +259,8 @@ uccida il processo: da lì in poi l'uscita è ESPLICITA e passa tutta da `MainWi
 1-bis. Se fra i link c'è una **cartella** (`is_folder_link`), `MainWindow._on_start` avvia prima
    `FolderExpandWorker` (QThread): `mega_folder.expand_folder_link()` elenca la cartella UNA volta
    (connessione diretta: a questo punto il pool proxy non esiste ancora) e la espande in job-file
-   auto-contenuti. Il flusso riprende in `_on_expansion_done` → `_start_with_links()`.
+   auto-contenuti. Il flusso riprende in `_on_expansion_done` → `FolderPickDialog` (scelta dei file) →
+   `_start_with_links()`.
 2. `MainWindow._start_with_links` istanzia `DownloadOrchestrator(SessionState)` e gli passa la lista link.
 3. `Orchestrator.start()`: hot-start da `proxy_cache.load()` se disponibile, altrimenti `ProxyScraper.fetch_all()` → `ProxyValidator.validate_against_mega()` → `ProxyPool.add_many()`. Se la selezione per velocità è attiva (preferenze GUI *oppure* flag CLI `--speed-admission` di `tools/cli_download.py`, disaccoppiati), la validazione include uno stage 3 di speed test e il tetto candidati si riduce a 5000. In modalità CLI, `--speed-admission KB/s` ammette solo i proxy oltre la soglia mantenendo la selezione a punteggio normale (nessun cambio del numero di connessioni).
 4. Per ogni link viene avviato un `DownloadWorker(QThread)` che esegue `DOWNLOAD_CYCLES` cicli.

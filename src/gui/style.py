@@ -181,7 +181,7 @@ QPushButton[danger="true"]:disabled {{
     background-color: {panel_alt};
 }}
 
-QLineEdit, QTextEdit, QPlainTextEdit, QListWidget, QComboBox, QSpinBox {{
+QLineEdit, QTextEdit, QPlainTextEdit, QListWidget, QTreeWidget, QComboBox, QSpinBox {{
     background-color: {panel};
     color: {text};
     border: 1px solid {border};
@@ -278,16 +278,20 @@ QToolTip {{
 }}
 
 QCheckBox {{ color: {text}; }}
-QCheckBox::indicator {{
+QCheckBox::indicator, QTreeWidget::indicator {{
     width: 14px;
     height: 14px;
     border: 1px solid {border_strong};
     background: {panel};
     border-radius: 3px;
 }}
-QCheckBox::indicator:checked {{
+QCheckBox::indicator:checked, QTreeWidget::indicator:checked {{
     background: {accent_ok};
     border-color: {accent_ok};
+}}
+QTreeWidget::indicator:indeterminate {{
+    background: {accent_warn};
+    border-color: {accent_warn};
 }}
 
 QSplitter::handle {{

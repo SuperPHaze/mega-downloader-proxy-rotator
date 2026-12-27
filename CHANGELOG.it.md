@@ -6,6 +6,19 @@ Tutte le modifiche rilevanti del progetto. Formato basato su [Keep a Changelog](
 
 ## [Non rilasciato]
 
+## [2.4.0] — 2026-12-27
+
+### Aggiunto
+- **Scegliere quali file di una cartella Mega scaricare.** Letta la cartella, una finestra ne
+  elenca i file con le dimensioni; si scaricano solo quelli spuntati. Il limite di file ora vale
+  per la selezione invece di tagliare l'elenco.
+- **Supporto Linux**: `install.sh` e `run.sh`, voce nel menu delle applicazioni, comandi `mdpr` e
+  `mdpr-cli`, e variabile `MDPR_DOWNLOAD_DIR` per la cartella di download predefinita.
+
+### Corretto
+- I nomi file lunghi non latini vengono accorciati al limite di Linux, che conta i byte e non i
+  caratteri.
+
 ## [2.3.0] — 2026-09-22
 
 ### Aggiunto
