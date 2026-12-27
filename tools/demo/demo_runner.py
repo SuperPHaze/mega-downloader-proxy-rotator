@@ -172,6 +172,9 @@
 #   "08-popup-cartelle-espanse.png" alla PRIMA comparsa, trattenuto ~5s in
 #   video, poi chiuso con OK. Ricompare (chiuso, non ri-fotografato) al
 #   ri-tentativo del passo 15, perche' la cartella viene rielencata da capo.
+#   Se la cartella contiene PIU' di un file, al suo posto compare
+#   FolderPickDialog (scelta dei file): il watchdog preme `all_btn` e poi
+#   segue gli stessi passi, foto 08 compresa.
 # - "Links already downloaded": funzione DI MODULO (non un metodo di
 #   classe) confirm_already_downloaded(links, parent) in
 #   src/gui/link_panel.py. Confronta i link (per handle Mega, non per
@@ -381,6 +384,7 @@ _DRY_RUN_IMPORTS = [
     ]),
     ("src.gui.jobs_panel", ["FILTER_COMPLETED"]),
     ("src.gui.paste_links_dialog", ["PasteLinksDialog"]),
+    ("src.gui.folder_pick_dialog", ["FolderPickDialog"]),
     ("src.gui.about_dialog", ["AboutDialog"]),
     ("src.gui.experimental_dialog", ["ExperimentalFeaturesDialog"]),
 ]
@@ -1533,6 +1537,7 @@ class DemoDriver:
         from PyQt6.QtCore import QTimer
         from PyQt6.QtWidgets import QApplication, QDialog, QMessageBox
 
+        from src.gui.folder_pick_dialog import FolderPickDialog
         from src.gui.paste_links_dialog import PasteLinksDialog
 
         if self.mode == "screenshots":
@@ -1550,6 +1555,10 @@ class DemoDriver:
 
         if isinstance(w, PasteLinksDialog):
             self._handle_paste_dialog(w)
+        elif isinstance(w, FolderPickDialog):
+            # Takes the place of the report popup: tick everything, same steps.
+            w.all_btn.click()
+            self._handle_expand_report_popup(w)
         elif isinstance(w, QMessageBox):
             self._handle_message_box(w)
         elif cls_name in self._DIALOG_TOUR:

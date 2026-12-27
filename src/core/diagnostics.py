@@ -73,6 +73,14 @@ def get_process_memory_mb() -> float | None:
                 return counters.WorkingSetSize / (1024 * 1024)
         except Exception:
             log.debug("ctypes/psapi memoria fallito", exc_info=True)
+    elif sys.platform.startswith("linux"):
+        try:
+            # Second field of statm: resident set size, in pages.
+            with open("/proc/self/statm", encoding="ascii") as fh:
+                pages = int(fh.read().split()[1])
+            return pages * os.sysconf("SC_PAGE_SIZE") / (1024 * 1024)
+        except Exception:
+            log.debug("/proc/self/statm unreadable", exc_info=True)
     return None
 
 

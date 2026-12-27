@@ -25,6 +25,25 @@ _RESERVED_WIN = {
 }
 
 
+# Linux limits a file name to 255 BYTES (Windows: 255 characters), and a
+# non-Latin character takes 2-4 bytes. 220 leaves room for what gets appended
+# to the name: ".part.progress.json" and the "_<file_id>" of folders.
+MAX_NAME_BYTES = 220
+
+
+def utf8_len(text: str) -> int:
+    return len(text.encode("utf-8", "replace"))
+
+
+def clip_text(text: str, max_chars: int, max_bytes: int = MAX_NAME_BYTES) -> str:
+    """Cut `text` to both limits without splitting a character."""
+    text = text[:max(0, max_chars)]
+    if utf8_len(text) <= max_bytes:
+        return text
+    raw = text.encode("utf-8", "replace")[:max(0, max_bytes)]
+    return raw.decode("utf-8", "ignore")
+
+
 def sanitize_folder_name(name: str, max_len: int = 120) -> str:
     """Restituisce un nome di cartella sicuro per Windows.
 
@@ -36,7 +55,7 @@ def sanitize_folder_name(name: str, max_len: int = 120) -> str:
     s = s.strip().rstrip(".")
     if not s:
         return "download"
-    return s[:max_len]
+    return clip_text(s, max_len)
 
 
 # Lunghezza massima di un nome file prodotto da sanitize_file_name. Esposta
@@ -70,9 +89,13 @@ def sanitize_file_name(
     if stem.upper() in _RESERVED_WIN:
         stem = "_" + stem
     base = stem + ext
-    if len(base) > max_len:
+    if len(base) > max_len or utf8_len(base) > MAX_NAME_BYTES:
         keep = max_len - len(ext)
-        base = (stem[:keep] + ext) if keep > 0 else base[:max_len]
+        keep_bytes = MAX_NAME_BYTES - utf8_len(ext)
+        if keep > 0 and keep_bytes > 0:
+            base = clip_text(stem, keep, keep_bytes) + ext
+        else:
+            base = clip_text(base, max_len)
     return base or fallback
 
 

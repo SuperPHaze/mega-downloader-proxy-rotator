@@ -98,8 +98,10 @@ Alla pressione di **Avvia**, prima di iniziare i download, il programma legge **
 l'elenco della cartella e lo **espande nei singoli file**: da quel momento ogni file è un
 download indipendente e passa per lo stesso motore di sempre (rotazione dei proxy, pezzi
 paralleli, ripresa dei download interrotti, storico, annullamento per singolo file). L'operazione
-avviene in secondo piano, con l'avanzamento indicato nella barra di stato; al termine una
-finestra riepiloga che cosa è stato trovato. La lettura dell'elenco è l'**unica** operazione che
+avviene in secondo piano, con l'avanzamento indicato nella barra di stato. Al termine una
+finestra elenca i file con le dimensioni e si spuntano quelli da scaricare (all'inizio nessuno è
+spuntato; spuntare una cartella ne spunta il contenuto). Se i link portano a un solo file, la
+scelta viene saltata. La lettura dell'elenco è l'**unica** operazione che
 non passa dai proxy: avviene prima che il pool sia pronto, e non è soggetta ai limiti per-IP che
 riguardano invece i download veri e propri.
 
@@ -115,9 +117,9 @@ posto, e le cartelle che rimangono vuote vengono ripulite.
 
 Casi particolari gestiti: cartella vuota o non più accessibile (messaggio esplicito, nessun
 download avviato); file il cui nome non è decifrabile con la chiave del link (saltato e
-segnalato, per non scaricare dati corrotti); cartelle molto grandi, dove oltre il limite di file
-previsto il programma **chiede conferma** indicando quanti file resterebbero esclusi, senza mai
-troncare in silenzio.
+segnalato, per non scaricare dati corrotti); cartelle molto grandi, dove tutti i file
+vengono elencati ma non se ne possono spuntare **più del limite** alla volta: oltre, il pulsante
+di download si disattiva e la finestra spiega perché.
 
 ---
 
@@ -282,7 +284,7 @@ I valori sotto sono i default di fabbrica; quelli regolabili sono indicati nelle
 | Worker di validazione | 200 (stage 1) / 120 (stage 2) | concorrenza dei due stadi di validazione |
 | **Pre-filtro fonti con metadati** (ProxyScrape JSON) | uptime ≥ 50%, latency ≤ 3000 ms | applicato dallo scraper prima della validazione; scarta i candidati che la fonte segnala come inaffidabili |
 | Cooldown proxy rate-limit | 90 s | escluso dalla rotazione e dal conteggio "vivi" alla ricezione di 403/509 dal CDN; torna disponibile allo scadere |
-| File massimi per cartella Mega | 500 | oltre il limite il programma chiede conferma e indica quanti file resterebbero esclusi |
+| File massimi per cartella Mega | 500 | vale per i file spuntati nella finestra di scelta, non per l'elenco |
 | Timeout lettura elenco cartella | 60 s | per la singola chiamata di elenco nodi |
 | Validità cache proxy | 6 ore | voci più vecchie scartate all'avvio |
 | Punteggio proxy | 0 / +5 / −10 / morto sotto −20 | iniziale / successo / fallimento / soglia |

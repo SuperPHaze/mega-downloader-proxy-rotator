@@ -6,6 +6,18 @@ All notable changes to this project. Format based on [Keep a Changelog](https://
 
 ## [Unreleased]
 
+## [2.4.0] — 2026-12-27
+
+### Added
+- **Choose which files of a Mega folder to download.** After the folder is read, a window lists its
+  files with their sizes; only the ticked ones are downloaded. The file limit now applies to the
+  selection instead of cutting the list.
+- **Linux support**: `install.sh` and `run.sh`, applications menu entry, `mdpr` and `mdpr-cli`
+  commands, and the `MDPR_DOWNLOAD_DIR` variable for the default download folder.
+
+### Fixed
+- Long non-Latin file names are cut to the Linux limit, which counts bytes and not characters.
+
 ## [2.3.0] — 2026-09-22
 
 ### Added

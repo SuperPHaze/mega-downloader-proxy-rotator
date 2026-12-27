@@ -22,6 +22,9 @@ from typing import Callable
 from src.core.config import MEGA_FOLDER_LIST_TIMEOUT, MEGA_FOLDER_MAX_FILES
 from src.core.file_naming import (
     MAX_FILE_NAME_LEN,
+    MAX_NAME_BYTES,
+    clip_text,
+    utf8_len,
     sanitize_file_name,
     sanitize_folder_name,
 )
@@ -297,7 +300,8 @@ def _suffixed_name(stem: str, dot: str, ext: str, n: int) -> str:
     """
     suffix = f" ({n})"
     budget = MAX_FILE_NAME_LEN - len(suffix) - len(dot) - len(ext)
-    trimmed = stem[:budget].rstrip() if budget > 0 else ""
+    budget_bytes = MAX_NAME_BYTES - utf8_len(f"{suffix}{dot}{ext}")
+    trimmed = clip_text(stem, budget, budget_bytes).rstrip()
     return sanitize_file_name(
         f"{trimmed}{suffix}{dot}{ext}", fallback=f"download{suffix}{dot}{ext}",
     )
@@ -503,7 +507,7 @@ def _suffixed_folder_name(base: str, n: int) -> str:
     """
     suffix = f" ({n})"
     budget = _TREE_SEGMENT_MAX_LEN - len(suffix)
-    trimmed = base[:budget].rstrip() if budget > 0 else ""
+    trimmed = clip_text(base, budget, MAX_NAME_BYTES - utf8_len(suffix)).rstrip()
     return sanitize_folder_name(f"{trimmed}{suffix}", _TREE_SEGMENT_MAX_LEN)
 
 

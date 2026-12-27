@@ -27,8 +27,11 @@ def test_get_process_memory_mb_never_raises():
     assert result is None or isinstance(result, float)
 
 
-@pytest.mark.skipif(sys.platform != "win32", reason="fallback ctypes/psapi solo su Windows")
-def test_get_process_memory_mb_resolves_a_real_value_on_windows():
+@pytest.mark.skipif(
+    sys.platform != "win32" and not sys.platform.startswith("linux"),
+    reason="native memory reading only on Windows and Linux",
+)
+def test_get_process_memory_mb_resolves_a_real_value():
     # Regressione: senza restype/argtypes espliciti su GetCurrentProcess /
     # GetProcessMemoryInfo, ctypes troncava lo pseudo-handle a 64 bit e la
     # chiamata falliva con ERROR_INVALID_HANDLE, facendo tornare sempre None

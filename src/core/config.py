@@ -1,7 +1,8 @@
 # Costanti globali dell'applicazione.
+import os
 from pathlib import Path
 
-APP_VERSION = "2.3.0"
+APP_VERSION = "2.4.0"
 APP_LICENSE = "MIT"
 
 # Repository GitHub usato dal controllo aggiornamenti (scheda Info).
@@ -50,7 +51,10 @@ _PROJECT_ROOT = Path(__file__).resolve().parents[2]
 # Cartella di default per i download. È anche il fallback quando l'utente non ha
 # scelto una cartella personalizzata dalla GUI (preferenza `download_dir`, che
 # l'orchestrator propaga ai worker): vedi gui/preferences.py e downloader/worker.py.
-OUTPUT_DIR = _PROJECT_ROOT / "downloads"
+# On Linux run.sh sets MDPR_DOWNLOAD_DIR (~/Downloads/Mega unless overridden).
+OUTPUT_DIR = Path(
+    os.environ.get("MDPR_DOWNLOAD_DIR") or _PROJECT_ROOT / "downloads"
+).expanduser()
 
 # Margine di sicurezza (byte) da lasciare libero sul disco: prima di iniziare un
 # download verifichiamo che ci sia spazio per l'intero file PIÙ questo margine,
